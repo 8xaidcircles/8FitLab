@@ -45,6 +45,19 @@ SNS のプロフィール、ASP の登録、名刺などを www なし（`https:
 
 Search Console の「ページ」で、www あり（`https://www.8fitlab.com/...`）の表示が減ること（数週間かかることがある）。
 
+## 8. 旧テンプレート URL（`/2025/...`・`/category/...`）
+
+Search Console に残ることがあるデモ記事・WordPress風パスは、サイト側で **410 + `X-Robots-Tag: noindex`**（`src/proxy.ts`）を返す。  
+`robots.txt` ではブロックしない（クロールできなくなると noindex を読めない）。
+
+一時的な加速として、Search Console「削除」→「新しいリクエスト」で次を申請できる（効果は約6か月。恒久対応は上記の 410）。
+
+1. プレフィックス削除: `https://8fitlab.com/2025/`（本物の記事は `/blog/` 配下なので巻き込まない）
+2. 個別: `http://8fitlab.com/category/uncategorized/` と `https://8fitlab.com/category/uncategorized/`
+3. 念のためプレフィックス: `https://www.8fitlab.com/2025/`
+
+漏れ確認: Search Console の「ページ」で `/2025/` を絞る、または `site:8fitlab.com 2025`。
+
 ## 補足
 
 - localStorage はホストごとに別なので、www で付いた匿名 ID は apex では引き継がれない（許容）
