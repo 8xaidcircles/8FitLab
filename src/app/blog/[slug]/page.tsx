@@ -172,7 +172,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                   return <div key={i} className="blog-content" dangerouslySetInnerHTML={{ __html: block.html }} />;
                 }
                 if (block.kind === "goal_fit") return <BlogCta key={i} goal={goal} />;
-                if (block.kind === "ad_insert") return <BlogAdInsert key={i} />;
+                if (block.kind === "ad_insert") return <BlogAdInsert key={i} categoryId={post.category?.id} />;
                 if (block.kind === "related_post") {
                   const relatedPost = allPosts.find((p) => p.id === block.slug);
                   return relatedPost ? <BlogRelatedCard key={i} post={relatedPost} /> : null;

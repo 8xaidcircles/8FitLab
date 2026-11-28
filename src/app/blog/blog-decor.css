@@ -119,7 +119,7 @@
 }
 
 /* ----------------------------------------------------------------
-   0b. サイドバー広告（ALL英会話風【PR】見出し＋二色下線）
+   0b. サイドバー広告（見出し＋二色下線）
    ---------------------------------------------------------------- */
 .blog-sidebar-ad__title {
   position: relative;
@@ -1076,23 +1076,6 @@
   border: 2px solid var(--w8-border);
   border-radius: 10px;
   box-shadow: 0 10px 22px rgba(27, 31, 94, 0.08);
-}
-
-.blog-article .w8-adinsert__pr {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 1;
-  margin: 0;
-  padding: 2px 7px;
-  border: 1px solid var(--color-line);
-  border-radius: 4px;
-  background: #fff;
-  color: var(--color-muted);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
 }
 
 .blog-article .w8-adinsert__badge {

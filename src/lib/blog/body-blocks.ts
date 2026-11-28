@@ -11,7 +11,7 @@ export type CtaButtonBlock = {
   label: string;
   url: string;
   note: string | null;
-  /** 広告・アフィリエイトのリンク。rel="sponsored nofollow" と PR 表記を付ける。未入力は true */
+  /** 広告・アフィリエイトのリンク。rel="sponsored nofollow" を付ける。未入力は true */
   sponsored: boolean;
   /** ASP の広告コードに含まれる計測用の 1×1 画像の URL */
   trackingPixelUrl: string | null;

@@ -144,7 +144,7 @@ tracking_pixel_url: https://www10.a8.net/0.gif?a8mat=XXXX
 
 サイト側で自動で付けるもの：
 
-- `sponsored: true`：ボタンの上に「PR」、リンクに `rel="sponsored nofollow noopener"`。`false`：PR 表記なし、`rel="noopener"`
+- `sponsored: true`：リンクに `rel="sponsored nofollow noopener"`、`referrerPolicy="no-referrer-when-downgrade"`、`attributionsrc`（もしも ASP コード相当）。`false`：`rel="noopener"`（ボタン上の PR 表記は出さない）
 - 新しいタブで開く
 - クリックを Event `blog_cta_clicked`（article_id・position_index・link_host・sponsored）として記録し、GA4 にも送る
 
@@ -182,7 +182,7 @@ Goal Fit 診断への案内は、本文の好きな位置に中身が空の `goa
 3. 箇条書き（要点は `flame` 強調）
 4. 光る CTA（ASP テキスト広告 HTML を CSS でボタン化。属性・URL は改変しない）
 
-枠は `indigo-soft` 地に `indigo` の 2px ボーダー。文言・バナー・CTA HTML は `src/components/blog-ad-insert.tsx`（`BlogAdInsertContent` / `BlogAdInsertTemplate`）、見た目は `src/app/blog/blog-decor.css` の `.w8-adinsert*`。記事ごとに HTML は書かない。新しい案件は `BlogAdInsertContent` を足して切り替える。
+枠は `indigo-soft` 地に `indigo` の 2px ボーダー。文言・バナー・CTA HTML は `src/components/blog-ad-insert.tsx`（`BlogAdInsertContent` / `BlogAdInsertTemplate`）、見た目は `src/app/blog/blog-decor.css` の `.w8-adinsert*`。記事ごとに HTML は書かない。カテゴリ `career`（転職サービス記事）では `UZUZ_IT_AD_INSERT`（ウズウズIT）、それ以外では `REMOFUL_AD_INSERT`（Remoful）を表示する。新しい案件は `BlogAdInsertContent` を足して切り替える。
 
 ````markdown
 ```ad-insert
@@ -284,7 +284,7 @@ recommend_order: 20
 | `order` | | 小さいほど上（未入力は 100）。同じ値は名前順 |
 
 - 必須項目が欠けたサービスはテストで失敗する（比較欄から黙って消えないように）
-- 広告リンクには `rel="sponsored nofollow"` と「PR」を付け、クリックを `service_clicked`（サービスID・種別・カードか表か）として記録する
+- 広告リンクには `rel="sponsored nofollow"` を付け、クリックを `service_clicked`（サービスID・種別・カードか表か）として記録する
 - 掲載順は免責事項の「教材・サービスの選定と掲載順について」（/disclaimer#editorial-policy）のとおり、報酬の有無や金額ではなく編集部の判断で決める。評価点や「満足度」などは、根拠のある数字を用意できるまで載せない
 
 ## Blog のレイアウト
