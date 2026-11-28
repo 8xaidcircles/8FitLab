@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Noto_Sans_JP } from "next/font/google";
 import Link from "next/link";
+import { Suspense } from "react";
 import { AnalyticsPageView } from "@/components/analytics-page-view";
 import { Logo } from "@/components/logo";
 import { StructuredData } from "@/components/StructuredData";
@@ -157,7 +158,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </div>
         </footer>
         <ThirdPartyScripts />
-        <AnalyticsPageView />
+        {/* useSearchParams のため Suspense で囲む。ルートに 1 か所だけ置く */}
+        <Suspense fallback={null}>
+          <AnalyticsPageView />
+        </Suspense>
       </body>
     </html>
   );

@@ -1,16 +1,19 @@
 "use client";
 
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { isResultPath, sanitizeAnalyticsPath } from "@/lib/analytics";
+import { sendGaPageView } from "@/lib/ga-page-view";
 
 // gtag は afterInteractive の初期化スクリプトで定義されるため、初回表示では少し待つ
 const WAIT_INTERVAL_MS = 100;
 const MAX_WAIT_ATTEMPTS = 50;
 
-/** Google アナリティクスの page_view を、結果ページの ID を [id] に置き換えて送る（GA を使っていなければ何もしない） */
+/** Google アナリティクスの page_view を、結果ページの ID を [id] に置き換えて 1 回だけ送る */
 export function AnalyticsPageView() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const search = searchParams.toString();
+  const searchWithPrefix = search ? `?${search}` : "";
 
   useEffect(() => {
     let attempts = 0;
@@ -21,20 +24,11 @@ export function AnalyticsPageView() {
         if (attempts < MAX_WAIT_ATTEMPTS) timer = setTimeout(send, WAIT_INTERVAL_MS);
         return;
       }
-      const pagePath = sanitizeAnalyticsPath(pathname);
-      // 結果ページはクエリも閲覧の手がかりになりうるため送らない
-      const search = isResultPath(pathname) ? "" : location.search;
-      try {
-        window.gtag("event", "page_view", {
-          page_location: location.origin + pagePath + search,
-          page_path: pagePath,
-          page_title: document.title,
-        });
-      } catch {}
+      sendGaPageView(pathname, searchWithPrefix, window.location.href, window.location.origin, document.referrer);
     };
     send();
     return () => clearTimeout(timer);
-  }, [pathname]);
+  }, [pathname, searchWithPrefix]);
 
   return null;
 }

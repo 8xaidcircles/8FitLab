@@ -1,4 +1,5 @@
 import Script from "next/script";
+import { ga4InitScript } from "@/lib/analytics";
 import { ADSENSE_CLIENT_ID, GA_MEASUREMENT_ID } from "@/lib/site";
 
 /** Google アナリティクス 4 と Google AdSense（自動広告）のタグ。ID が未設定のものは読み込まない */
@@ -8,9 +9,9 @@ export function ThirdPartyScripts() {
       {GA_MEASUREMENT_ID && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
-          {/* page_view は結果 URL の ID を伏せて AnalyticsPageView から送るため、自動の page_view は止める */}
+          {/* 自動 page_view は止め、page_location / page_path はサニタイズ済みで config する。page_view 本体は AnalyticsPageView */}
           <Script id="ga4-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}',{send_page_view:false});`}
+            {ga4InitScript(GA_MEASUREMENT_ID)}
           </Script>
         </>
       )}

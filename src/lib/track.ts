@@ -1,6 +1,6 @@
 "use client";
 
-import { toAnalyticsEventData } from "@/lib/analytics";
+import { currentSanitizedPage, toAnalyticsEventData } from "@/lib/analytics";
 import { isUuid } from "@/lib/anonymous-user";
 import type { EventName } from "@/lib/events";
 
@@ -30,7 +30,8 @@ export function getAnonymousUserId(): string | undefined {
 
 // 計測の失敗で画面操作を止めない（結果は待たず、エラーも無視する）
 // Google アナリティクスのタグがあれば、同じイベントを送る（個人情報を含まない ID だけのイベントのため）。
-// ただし assessment_id は結果 URL の鍵になるため GA には送らない（自社の DB には残す）
+// ただし assessment_id は結果 URL の鍵になるため GA には送らない（自社の DB には残す）。
+// page_location / page_path はサニタイズして明示的に渡し、自動付与の生 URL を上書きする。
 export function track(eventName: EventName, eventData: Record<string, unknown> = {}): void {
   fetch("/api/events", {
     method: "POST",
@@ -39,6 +40,10 @@ export function track(eventName: EventName, eventData: Record<string, unknown> =
     keepalive: true,
   }).catch(() => {});
   try {
-    window.gtag?.("event", eventName, toAnalyticsEventData(eventData));
+    const page = typeof window !== "undefined" ? currentSanitizedPage() : null;
+    window.gtag?.("event", eventName, {
+      ...toAnalyticsEventData(eventData),
+      ...(page ? { page_location: page.page_location, page_path: page.page_path } : {}),
+    });
   } catch {}
 }
