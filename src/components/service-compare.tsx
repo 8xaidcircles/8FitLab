@@ -62,7 +62,6 @@ export function ServiceCard({ service, rank }: { service: ComparedService; rank:
           {service.catchCopy && <p className="text-xs font-bold text-sky">{service.catchCopy}</p>}
           <h3 className="text-lg leading-snug font-extrabold">{service.name}</h3>
         </div>
-        {service.sponsored && <span className="ml-auto shrink-0 rounded border border-line bg-white px-1.5 text-[10px] font-bold text-muted">PR</span>}
       </div>
 
       <div className="space-y-4 p-5">
@@ -235,7 +234,7 @@ export function JobCategoryPickTable({
                   </Link>
                 </div>
                 <div className="min-w-0 space-y-0.5 border-l border-line px-2 py-2 sm:space-y-1 sm:px-4 sm:py-3 lg:space-y-1.5 lg:px-5 lg:py-4">
-                  <p className="leading-tight">
+                  <div className="leading-tight">
                     <PickLink
                       pick={pick}
                       type={type}
@@ -247,7 +246,7 @@ export function JobCategoryPickTable({
                       </span>
                     </PickLink>
                     {pick.course && <span className="mt-0.5 block text-[10px] leading-tight break-words text-muted sm:text-[11px] lg:text-xs">{pick.course}</span>}
-                  </p>
+                  </div>
                   <p className="text-[10px] leading-snug break-words text-ink sm:text-[11px] lg:text-sm">{pick.fit}</p>
                 </div>
               </li>
@@ -255,7 +254,6 @@ export function JobCategoryPickTable({
           })}
         </ul>
       </div>
-      {picks.some((pick) => pick.sponsored) && <p className="mt-2 text-right text-xs text-muted">※ 一部に広告リンクを含みます</p>}
     </div>
   );
 }
@@ -302,7 +300,6 @@ export function JobCategoryPickCard({
         >
           公式サイトを見る <span aria-hidden>→</span>
         </PickLink>
-        {pick.sponsored && <p className="text-xs text-muted">※ 広告リンクを含みます</p>}
       </div>
     </article>
   );

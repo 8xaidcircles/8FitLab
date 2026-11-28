@@ -55,9 +55,6 @@ export function ServiceCardGroup({
             <li key={service.id} className="relative flex flex-col rounded-2xl border border-line bg-white p-4">
               <div className="flex items-start gap-2">
                 <p className="font-bold">{service.name}</p>
-                {service.sponsored && (
-                  <span className="mt-0.5 shrink-0 rounded border border-line bg-white px-1.5 text-[10px] font-bold text-muted">PR</span>
-                )}
               </div>
               {service.course && <p className="mt-0.5 text-xs text-muted">{service.course}</p>}
               <Tags service={service} />
