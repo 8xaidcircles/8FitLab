@@ -45,7 +45,7 @@ const PROFILES = {
   },
   "it-project-manager": { 中核: ["sql", "python"], 共通のみ: ["javascript", "html-css", "npm"] },
   "product-manager": { 中核: ["sql", "python"], 共通のみ: ["javascript", "html-css"] },
-  "network-engineer": { 中核: ["bash-shell", "python", "powershell"], 共通のみ: ["javascript", "html-css"] },
+  "infrastructure-engineer": { 中核: ["bash-shell", "python", "powershell"], 共通のみ: ["javascript", "html-css"] },
   "test-analyst": { 中核: ["python", "javascript", "java"], 共通のみ: ["sql", "html-css"] },
 };
 // 内訳の割合が極端に小さくないか確かめる、本来必要な技術

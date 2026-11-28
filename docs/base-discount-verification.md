@@ -20,7 +20,7 @@ d* = 0.094321（推定に使った unit 141 件：有意 71・有意でない 70
   full-stack-developer を除く: 0.0996
   it-project-manager を除く: 0.0863
   mobile-app-developer を除く: 0.0953
-  network-engineer を除く: 0.0893
+  infrastructure-engineer を除く: 0.0893
   product-manager を除く: 0.0892
   software-architect を除く: 0.1032
   test-analyst を除く: 0.0866
@@ -137,16 +137,16 @@ d* = 0.094321（推定に使った unit 141 件：有意 71・有意でない 70
 | mobile-app-developer | os-package-manager | 0.574 | 0.463 | 0.107 | True | 0.574 | 0.574 | base+distinctive |
 | mobile-app-developer | relational-database | 0.616 | 0.867 | 0.000 | False | 0.616 | 0.000 |  |
 | mobile-app-developer | public-cloud | 0.586 | 0.847 | 0.000 | False | 0.586 | 0.000 |  |
-| network-engineer | shell | 0.803 | 0.412 | 0.322 | True | 0.803 | 0.803 | base+distinctive |
-| network-engineer | relational-database | 0.928 | 0.859 | 0.039 | False | 0.928 | 0.383 | base |
-| network-engineer | container-runtime | 0.727 | 0.633 | 0.070 | False | 0.727 | 0.537 | base |
-| network-engineer | python | 0.648 | 0.550 | 0.082 | False | 0.648 | 0.563 | base |
-| network-engineer | sql | 0.608 | 0.466 | 0.132 | False | 0.608 | 0.608 | base |
-| network-engineer | os-package-manager | 0.579 | 0.469 | 0.105 | True | 0.579 | 0.579 | base+distinctive |
-| network-engineer | html-css | 0.601 | 0.530 | 0.063 | False | 0.601 | 0.404 | base |
-| network-engineer | python-package-manager | 0.537 | 0.376 | 0.177 | True | 0.537 | 0.537 | base+distinctive |
-| network-engineer | javascript | 0.570 | 0.611 | 0.000 | False | 0.570 | 0.000 |  |
-| network-engineer | public-cloud | 0.565 | 0.837 | 0.000 | False | 0.565 | 0.000 |  |
+| infrastructure-engineer | shell | 0.803 | 0.412 | 0.322 | True | 0.803 | 0.803 | base+distinctive |
+| infrastructure-engineer | relational-database | 0.928 | 0.859 | 0.039 | False | 0.928 | 0.383 | base |
+| infrastructure-engineer | container-runtime | 0.727 | 0.633 | 0.070 | False | 0.727 | 0.537 | base |
+| infrastructure-engineer | python | 0.648 | 0.550 | 0.082 | False | 0.648 | 0.563 | base |
+| infrastructure-engineer | sql | 0.608 | 0.466 | 0.132 | False | 0.608 | 0.608 | base |
+| infrastructure-engineer | os-package-manager | 0.579 | 0.469 | 0.105 | True | 0.579 | 0.579 | base+distinctive |
+| infrastructure-engineer | html-css | 0.601 | 0.530 | 0.063 | False | 0.601 | 0.404 | base |
+| infrastructure-engineer | python-package-manager | 0.537 | 0.376 | 0.177 | True | 0.537 | 0.537 | base+distinctive |
+| infrastructure-engineer | javascript | 0.570 | 0.611 | 0.000 | False | 0.570 | 0.000 |  |
+| infrastructure-engineer | public-cloud | 0.565 | 0.837 | 0.000 | False | 0.565 | 0.000 |  |
 | product-manager | public-cloud | 0.834 | 0.834 | 0.000 | False | 0.834 | 0.002 | base |
 | product-manager | relational-database | 0.816 | 0.860 | 0.000 | False | 0.816 | 0.000 |  |
 | product-manager | python | 0.626 | 0.548 | 0.066 | False | 0.626 | 0.439 | base |
@@ -201,7 +201,7 @@ d* = 0.094321（推定に使った unit 141 件：有意 71・有意でない 70
 | full-stack-developer | 10 / 20 / 8.116 / 100.0 | 9 / 20 / 5.784 / 100.0 | 9 / 20 / 6.100 / 100.0 | 9 / 20 / 5.849 / 100.0 | 9 / 20 / 5.650 / 100.0 |
 | it-project-manager | 11 / 6 / 6.717 / 100.0 | 7 / 6 / 2.291 / 100.0 | 7 / 6 / 2.715 / 100.0 | 7 / 6 / 2.372 / 100.0 | 7 / 6 / 2.079 / 100.0 |
 | mobile-app-developer | 10 / 14 / 6.506 / 100.0 | 7 / 14 / 4.629 / 100.0 | 7 / 14 / 4.629 / 100.0 | 7 / 14 / 4.629 / 100.0 | 7 / 14 / 4.591 / 100.0 |
-| network-engineer | 10 / 18 / 6.567 / 100.0 | 8 / 18 / 4.306 / 100.0 | 8 / 18 / 4.854 / 100.0 | 8 / 18 / 4.413 / 100.0 | 8 / 18 / 4.034 / 100.0 |
+| infrastructure-engineer | 10 / 18 / 6.567 / 100.0 | 8 / 18 / 4.306 / 100.0 | 8 / 18 / 4.854 / 100.0 | 8 / 18 / 4.413 / 100.0 | 8 / 18 / 4.034 / 100.0 |
 | product-manager | 8 / 1 / 5.252 / 100.0 | 5 / 1 / 1.462 / 100.0 | 5 / 1 / 1.766 / 100.0 | 5 / 1 / 1.515 / 100.0 | 5 / 1 / 1.337 / 100.0 |
 | software-architect | 11 / 18 / 8.345 / 100.0 | 11 / 18 / 3.429 / 100.0 | 11 / 18 / 4.260 / 100.0 | 11 / 18 / 3.595 / 100.0 | 11 / 18 / 3.041 / 100.0 |
 | test-analyst | 8 / 1 / 5.206 / 100.0 | 6 / 1 / 1.888 / 100.0 | 6 / 1 / 2.189 / 100.0 | 6 / 1 / 1.966 / 100.0 | 6 / 1 / 1.726 / 100.0 |
@@ -250,10 +250,10 @@ d* = 0.094321（推定に使った unit 141 件：有意 71・有意でない 70
 | mobile-app-developer | 共通のみ | javascript, html-css, sql | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | mobile-app-developer | 何も持たない | - | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
 | mobile-app-developer | 採用unitすべて | (全メンバー) | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
-| network-engineer | 中核 | bash-shell, python, powershell | 20.3 | 25.9 | 25.3 | 25.9 | 26.1 |
-| network-engineer | 共通のみ | javascript, html-css | 14.0 | 6.2 | 7.5 | 6.5 | 5.8 |
-| network-engineer | 何も持たない | - | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
-| network-engineer | 採用unitすべて | (全メンバー) | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
+| infrastructure-engineer | 中核 | bash-shell, python, powershell | 20.3 | 25.9 | 25.3 | 25.9 | 26.1 |
+| infrastructure-engineer | 共通のみ | javascript, html-css | 14.0 | 6.2 | 7.5 | 6.5 | 5.8 |
+| infrastructure-engineer | 何も持たない | - | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| infrastructure-engineer | 採用unitすべて | (全メンバー) | 100.0 | 100.0 | 100.0 | 100.0 | 100.0 |
 | product-manager | 中核 | sql, python | 18.1 | 48.0 | 46.1 | 47.7 | 48.5 |
 | product-manager | 共通のみ | javascript, html-css | 18.4 | 22.2 | 25.1 | 22.8 | 21.1 |
 | product-manager | 何も持たない | - | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
@@ -287,7 +287,7 @@ d* = 0.094321（推定に使った unit 141 件：有意 71・有意でない 70
 - frontend-developer: nosql-database(distinctive 0.48), nestjs(distinctive 0.14)
 - full-stack-developer: composer(distinctive 0.84), vps-hosting(distinctive 0.81), nuget(distinctive 0.70), dotnet-runtime(distinctive 0.55), cloudflare(distinctive 0.45), baas(distinctive 0.27), jquery(distinctive 0.18), dart(distinctive 0.15)
 - mobile-app-developer: java(distinctive 0.78), ktor(distinctive 0.66), groovy(distinctive 0.64), nosql-database(distinctive 0.34)
-- network-engineer: lua(distinctive 0.99), gtk(distinctive 0.97), native-compiler(distinctive 0.58), laravel(distinctive 0.47)
+- infrastructure-engineer: lua(distinctive 0.99), gtk(distinctive 0.97), native-compiler(distinctive 0.58), laravel(distinctive 0.47)
 - product-manager: public-cloud(base 0.08)
 - software-architect: server-language(base 0.96), configuration-management(distinctive 0.95), groovy(distinctive 0.94), infrastructure-as-code(distinctive 0.77), js-package-manager(base 0.47)
 - test-analyst: javascript(base 0.26)
