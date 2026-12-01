@@ -250,7 +250,7 @@ tracking_pixel_url: https://i.moshimo.com/af/i/impression?a_id=5873880&p_id=3833
 
 応募先によってはPythonや統計学、データ基盤の基礎知識が歓迎スキルに挙がることもあります。気になる求人を複数並べて、よく求められるスキルから優先的に補強してください。
 
-## まとめ：まずは1つの公式ページを開く
+## まとめ｜まずは気になるサービスに無料登録してみよう
 
 ![右肩上がりの矢印とともに学習を進めるエンジニアのイラスト](/blog/images/data-analyst-career/h2-summary.jpg)
 
