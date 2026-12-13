@@ -182,7 +182,13 @@ Goal Fit 診断への案内は、本文の好きな位置に中身が空の `goa
 3. 箇条書き（要点は `flame` 強調）
 4. 光る CTA（ASP テキスト広告 HTML を CSS でボタン化。属性・URL は改変しない）
 
-枠は `indigo-soft` 地に `indigo` の 2px ボーダー。文言・バナー・CTA HTML は `src/components/blog-ad-insert.tsx`（`BlogAdInsertContent` / `BlogAdInsertTemplate`）、見た目は `src/app/blog/blog-decor.css` の `.w8-adinsert*`。記事ごとに HTML は書かない。カテゴリ `career`（転職サービス記事）では `UZUZ_IT_AD_INSERT`（ウズウズIT）、それ以外では `REMOFUL_AD_INSERT`（Remoful）を表示する。新しい案件は `BlogAdInsertContent` を足して切り替える。
+文言・バナー・CTA HTML は `src/components/blog-ad-insert.tsx`、見た目は `src/app/blog/blog-decor.css` の `.w8-adinsert*`。記事ごとに HTML は書かない。
+
+- `career`（転職サービス記事）: `UZUZ_IT_AD_INSERT`（ウズウズIT）。枠は indigo 系。
+- `school`（スクール記事）: `BYTECH_GEEK_AD_INSERT`（バイテックGEEK）。見出し・チェックポイント・バナーのカード型。
+- それ以外: `REMOFUL_AD_INSERT`（Remoful）。
+
+新しい案件は `BlogAdInsertContent` または `BlogAdInsertSchoolContent` を足して切り替える。
 
 ````markdown
 ```ad-insert

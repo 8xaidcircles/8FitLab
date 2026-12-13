@@ -1204,7 +1204,7 @@
 }
 
 @media (max-width: 480px) {
-  .blog-article .w8-adinsert {
+  .blog-article .w8-adinsert:not(.w8-adinsert--school) {
     padding: 14px;
   }
 
@@ -1224,5 +1224,254 @@
     padding: 16px 20px;
     font-size: 16px;
     box-sizing: border-box;
+  }
+}
+
+/* ----------------------------------------------------------------
+   スクール記事の挿入広告（新レイアウト w8-adinsert--school）
+   参照: カーネクスト型カード。スクールはバイテックGEEK。
+   ---------------------------------------------------------------- */
+.blog-article .w8-adinsert--school.w8-adinsert,
+.blog-article .w8-adinsert.w8-adinsert--school {
+  --w8-head: #2b2b2b;
+  --w8-border: #9a9a9a;
+  --w8-body: #f7f7f7;
+  --w8-panel: #f3ebe0;
+  --w8-check: #f07a1a;
+  --w8-mark: #ffe566;
+  --w8-accent: #e03131;
+  --w8-text: #222;
+  display: block;
+  box-sizing: border-box;
+  width: 85% !important;
+  max-width: 560px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--w8-border);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.blog-article .w8-adinsert-stack:has(.w8-adinsert--school) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 100%;
+  margin: 1.5em 0;
+  box-sizing: border-box;
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__head {
+  background: var(--w8-head);
+  color: #fff;
+  text-align: center;
+  padding: 14px 16px 16px;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__eyebrow {
+  margin: 0 0 4px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #fff;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__catch {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #fff;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__body {
+  background: var(--w8-body);
+  padding: 16px 14px 18px;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__panel {
+  background: var(--w8-panel);
+  padding: 16px 14px;
+  margin: 0 0 14px;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__points {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  width: fit-content;
+  max-width: 100%;
+  text-align: left;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__points > li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 14px;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__points > li:last-child {
+  margin-bottom: 0;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__check {
+  flex: 0 0 auto;
+  color: var(--w8-check);
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.5;
+  margin-top: 1px;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__point {
+  min-width: 0;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__point-title {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--w8-text);
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__point-title .w8-mark {
+  background: linear-gradient(transparent 58%, var(--w8-mark) 58%);
+  padding: 0 2px;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__point-desc {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #444;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__note {
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--w8-text);
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__note strong {
+  color: var(--w8-accent);
+  font-weight: 800;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__banner .sousyoku-banner-wrap {
+  display: inline-block;
+  margin: 0 auto;
+  text-align: center;
+  max-width: 100%;
+  gap: 0;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__banner .sousyoku-banner-wrap > p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--w8-head);
+  line-height: 1.4;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__banner .sousyoku-banner-wrap img,
+.blog-article .w8-adinsert--school .w8-adinsert__banner .sousyoku-banner-wrap a {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__banner .sousyoku-banner-wrap--compact a {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__banner .sousyoku-banner-wrap--compact img:not([width="1"]) {
+  width: 100%;
+  max-width: 300px;
+  height: auto !important;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__banner .sousyoku-btn-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+}
+
+.blog-article .w8-adinsert--school .w8-adinsert__banner .sousyoku-btn-wrap > p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--w8-head);
+  line-height: 1.4;
+}
+
+@media (max-width: 480px) {
+  .blog-article .w8-adinsert.w8-adinsert--school {
+    width: 92% !important;
+    max-width: 480px !important;
+    padding: 0;
+  }
+
+  .blog-article .w8-adinsert--school .w8-adinsert__title {
+    font-size: 16px;
+  }
+
+  .blog-article .w8-adinsert--school .w8-adinsert__catch {
+    font-size: 13px;
+  }
+
+  .blog-article .w8-adinsert--school .w8-adinsert__body {
+    padding: 14px 10px 16px;
+  }
+
+  .blog-article .w8-adinsert--school .w8-adinsert__panel {
+    padding: 14px 10px;
+  }
+
+  .blog-article .w8-adinsert--school .w8-adinsert__point-title {
+    font-size: 14px;
+  }
+
+  .blog-article .w8-adinsert--school .w8-adinsert__point-desc,
+  .blog-article .w8-adinsert--school .w8-adinsert__note {
+    font-size: 13px;
   }
 }
