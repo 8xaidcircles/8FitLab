@@ -1285,20 +1285,13 @@
   color: #fff;
 }
 
-.blog-article .w8-adinsert--school .w8-adinsert__title {
+.blog-article .w8-adinsert--school .w8-adinsert__catch {
   margin: 0;
   font-size: 18px;
   font-weight: 800;
   line-height: 1.45;
   color: #fff;
-}
-
-.blog-article .w8-adinsert--school .w8-adinsert__catch {
-  margin: 8px 0 0;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1.45;
-  color: #fff;
+  white-space: nowrap;
 }
 
 .blog-article .w8-adinsert--school .w8-adinsert__body {
@@ -1450,12 +1443,9 @@
     padding: 0;
   }
 
-  .blog-article .w8-adinsert--school .w8-adinsert__title {
-    font-size: 16px;
-  }
-
   .blog-article .w8-adinsert--school .w8-adinsert__catch {
-    font-size: 13px;
+    font-size: 16px;
+    white-space: normal;
   }
 
   .blog-article .w8-adinsert--school .w8-adinsert__body {

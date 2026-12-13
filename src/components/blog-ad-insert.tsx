@@ -24,7 +24,6 @@ export type BlogAdInsertPoint = {
 /** スクール記事用の新レイアウト（w8-adinsert__head / points） */
 export type BlogAdInsertSchoolContent = {
   eyebrow: string;
-  title: string;
   catchCopy: string;
   points: BlogAdInsertPoint[];
   note: ReactNode;
@@ -73,8 +72,7 @@ export const UZUZ_IT_AD_INSERT: BlogAdInsertContent = {
 
 /** もしも バイテックGEEK（スクール記事 category: school 用） */
 export const BYTECH_GEEK_AD_INSERT: BlogAdInsertSchoolContent = {
-  eyebrow: "【未経験・非エンジニアでも受講可】",
-  title: "バイテックGEEKで、IT初心者でもAI開発スキルが身につく",
+  eyebrow: "【バイテックGEEK】",
   catchCopy: "全エンジニア必携の次世代スキル『Claude Code』が学べる！",
   points: [
     {
@@ -135,7 +133,6 @@ export function BlogAdInsertSchoolTemplate({ content }: { content: BlogAdInsertS
       <div className="w8-adinsert w8-adinsert--school">
         <div className="w8-adinsert__head">
           <p className="w8-adinsert__eyebrow">{content.eyebrow}</p>
-          <p className="w8-adinsert__title">{content.title}</p>
           <p className="w8-adinsert__catch">{content.catchCopy}</p>
         </div>
         <div className="w8-adinsert__body">
