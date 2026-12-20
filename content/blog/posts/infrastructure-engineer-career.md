@@ -95,7 +95,7 @@ draft: false
 
 ```cta
 label: ユニゾンキャリアの公式サイトを見る
-url: https://unison-career.jp/job-change/
+url: https://unison-career.jp/it-tensyoku-ty/
 sponsored: false
 ```
 
