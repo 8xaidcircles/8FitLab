@@ -30,7 +30,6 @@ draft: true                      # true の間は本番に出ない（プレビ�
 ```cta
 label: 公式サイトで詳細を見る
 url: https://example.com/
-note: 無料体験あり（2026年10月時点）
 sponsored: true
 ```
 

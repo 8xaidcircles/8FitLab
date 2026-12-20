@@ -130,7 +130,6 @@ Tech Mentorは、社会人・子育て世代向けの**完全オンラインス�
 ```cta
 label: Tech Mentorの公式サイトを見る
 url: https://tech-mentor.dev/
-note: 給付金の条件は個別説明会で確認できます
 sponsored: false
 ```
 
@@ -156,7 +155,6 @@ TechAcademyは、オンライン完結のプログラミングスクールで、
 ```cta
 label: TechAcademyの公式サイトを見る
 url: https://techacademy.jp/
-note: フロントエンドコースは2026年10月14日時点で申込停止中です
 sponsored: false
 ```
 
@@ -184,7 +182,6 @@ Akrosは、Webデザインとプログラミングの**オンライン個別指�
 ```cta
 label: Akrosの公式サイトを見る
 url: https://akros-ac.jp/
-note: 時間と料金はカウンセリングで個別に決まります
 sponsored: false
 ```
 

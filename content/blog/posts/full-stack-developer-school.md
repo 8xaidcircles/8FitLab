@@ -175,7 +175,6 @@ TechAcademy（テックアカデミー）は完全オンラインのスクール
 ```cta
 label: TechAcademyの公式サイトを見る
 url: https://techacademy.jp/
-note: 2026年10月19日時点で、コースの申込は停止中です
 sponsored: false
 ```
 

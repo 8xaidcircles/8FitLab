@@ -99,7 +99,6 @@ eyecatch: /blog/images/data-engineer-school/eyecatch.png
 ```cta
 label: データミックスの公式サイトを見る
 url: https://datamix.co.jp/school/expert/dataengineer/
-note: データエンジニア育成講座は、給付金の対象外です
 sponsored: false
 ```
 
@@ -122,7 +121,6 @@ DataCampは、2,000万人以上が学ぶデータとAIの学習プラットフ�
 ```cta
 label: DataCampの公式サイトを見る
 url: https://www.datacamp.com/
-note: 表示料金は米ドルです
 sponsored: false
 ```
 
@@ -145,7 +143,6 @@ AWS公式トレーニングは、Amazon Web Servicesが提供するクラウド�
 ```cta
 label: AWS公式トレーニングを見る
 url: https://aws.amazon.com/jp/training/
-note: 認定試験の受験料は、サブスクリプションに含まれません
 sponsored: false
 ```
 

@@ -1179,6 +1179,94 @@
   pointer-events: none;
 }
 
+/* ----------------------------------------------------------------
+   記事本文のCTAボタン（```cta / blog-cta-button.tsx）
+   フリーダッシュ（SWELL の btn_shiny）と同じ見た目：
+   オレンジの丸型ボタン＋白い光が定期的に走る＋ホバーで2px沈む
+   ---------------------------------------------------------------- */
+.blog-article .w8-cta-btn {
+  position: relative;
+  z-index: 0;
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 18px 36px;
+  border-radius: 80px;
+  background: #fd9800;
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1), 0 4px 8px -4px rgba(0, 0, 0, 0.2);
+  color: #fff !important;
+  font-size: clamp(1rem, 4.4vw, 1.5rem);
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none !important;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.blog-article .w8-cta-btn::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -120px;
+  width: 80px;
+  height: 200px;
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.6) 80%, rgba(255, 255, 255, 0));
+  transform: translateY(-50%) rotate(25deg);
+  pointer-events: none;
+}
+
+.blog-article .w8-cta-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100px;
+  width: 50px;
+  height: 100%;
+  background-image: linear-gradient(100deg, rgba(255, 255, 255, 0), #fff);
+  animation: w8-cta-btn-shiny 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.blog-article .w8-cta-btn:hover {
+  color: #fff !important;
+  transform: translateY(2px);
+}
+
+.blog-article .w8-cta-btn:hover::before {
+  left: 110%;
+  transition: 0.25s ease-in-out;
+}
+
+.blog-article .w8-cta-btn:hover::after {
+  animation: none;
+}
+
+@keyframes w8-cta-btn-shiny {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(25deg);
+  }
+  84% {
+    opacity: 0;
+    transform: scale(0) rotate(25deg);
+  }
+  85% {
+    opacity: 0.9;
+    transform: scale(1) rotate(25deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(50) rotate(25deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-article .w8-cta-btn::after {
+    animation: none;
+    display: none;
+  }
+}
+
 @keyframes w8-adinsert-shine {
   0% {
     left: -60%;

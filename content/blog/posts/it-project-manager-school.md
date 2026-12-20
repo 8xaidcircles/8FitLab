@@ -93,7 +93,6 @@ SmileWayの「ITプロジェクトマネジメント eラーニング講座」�
 ```cta
 label: SmileWayの公式サイトを見る
 url: https://www.smileway37.com/e-itpm
-note: 案内価格は公式ページの表示に準じます
 sponsored: false
 ```
 
@@ -116,7 +115,6 @@ Winスクールの「PMP®（Project Management Professional）試験対策講�
 ```cta
 label: Winスクールの公式サイトを見る
 url: https://www.winschool.jp/dx_reskilling/seminar/pmp.html
-note: 開催日程・申込受付は公式ページで確認してください
 sponsored: false
 ```
 
@@ -139,7 +137,6 @@ PM Schoolの「コンプリートプラン」は、動画講義400本以上を6�
 ```cta
 label: PM Schoolの公式サイトを見る
 url: https://app.pm-school.jp/bundles/6months-complete-plan
-note: 料金・プランは公式ページの表示に準じます
 sponsored: false
 ```
 

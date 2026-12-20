@@ -87,7 +87,6 @@ Udemyの『【ウェブ・アプリ開発のプロダクトマネジメントを
 ```cta
 label: Udemyの公式ページを見る
 url: https://www.udemy.com/course/productmanager/
-note: 表示価格はセール状況により変動します
 sponsored: false
 ```
 
@@ -109,7 +108,6 @@ SHElikes（シーライクス）は、未経験から自分らしい働き方を
 ```cta
 label: SHElikesの公式サイトを見る
 url: https://shelikes.jp/category_business/pdm/
-note: 料金・プランは公式ページの表示に準じます
 sponsored: false
 ```
 
@@ -131,7 +129,6 @@ AIPMM（Association of International Product Marketing and Management）が認�
 ```cta
 label: AIPMM CPMの公式ページを見る
 url: https://aipmm.com/cpm
-note: 料金は公式ページの表示（米ドル）に準じます
 sponsored: false
 ```
 

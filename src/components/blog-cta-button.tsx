@@ -5,7 +5,7 @@ import type { CtaButtonBlock } from "@/lib/blog/body-blocks";
 // 広告リンクは ASP コード相当の rel / referrerPolicy / attributionsrc と計測ピクセルを付ける
 export function BlogCtaButton({ block, articleId, positionIndex }: { block: CtaButtonBlock; articleId: string; positionIndex: number }) {
   return (
-    <div className="relative rounded-2xl border border-line bg-white px-5 py-6 text-center">
+    <div className="relative py-4 text-center">
       <TrackClick
         event="blog_cta_clicked"
         data={{
@@ -21,7 +21,7 @@ export function BlogCtaButton({ block, articleId, positionIndex }: { block: CtaB
           rel={block.sponsored ? "sponsored nofollow noopener" : "noopener"}
           referrerPolicy={block.sponsored ? "no-referrer-when-downgrade" : undefined}
           {...(block.sponsored ? { attributionsrc: "" } : {})}
-          className="inline-block max-w-full rounded-full bg-indigo px-8 py-3.5 text-sm font-bold text-white shadow-lg shadow-indigo/20 transition hover:bg-ink md:text-base"
+          className="w8-cta-btn"
         >
           {block.label}
         </a>

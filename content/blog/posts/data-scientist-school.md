@@ -208,7 +208,6 @@ Aidemy PremiumのAI・データサイエンスは、2026年1月9日で受講申�
 ```cta
 label: Aidemy Premiumの申し込み終了案内を見る
 url: https://premium.aidemy.net/ai/signup/
-note: 2026年1月9日で、受講申し込みは終了しています
 sponsored: false
 ```
 

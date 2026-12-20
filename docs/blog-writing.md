@@ -184,7 +184,7 @@ Goal Fit 診断への案内は、本文の好きな位置に中身が空の `goa
 
 文言・バナー・CTA HTML は `src/components/blog-ad-insert.tsx`、見た目は `src/app/blog/blog-decor.css` の `.w8-adinsert*`。記事ごとに HTML は書かない。
 
-- `career`（転職サービス記事）: `UZUZ_IT_AD_INSERT`（ウズウズIT）。枠は indigo 系。
+- `career`（転職サービス記事）: `UZUZ_IT_AD_INSERT`（ウズウズIT）。スクール記事と同じカード型（見出し・チェックポイント・バナー）。
 - `school`（スクール記事）: `BYTECH_GEEK_AD_INSERT`（バイテックGEEK）。見出し・チェックポイント・バナーのカード型。
 - それ以外: `REMOFUL_AD_INSERT`（Remoful）。
 

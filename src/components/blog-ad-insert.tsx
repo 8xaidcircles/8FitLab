@@ -51,23 +51,47 @@ export const REMOFUL_AD_INSERT: BlogAdInsertContent = {
     '<a href="//af.moshimo.com/af/c/click?a_id=5873824&p_id=5870&pc_id=16301&pl_id=75201" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>Remofulで無料相談する</a><img src="//i.moshimo.com/af/i/impression?a_id=5873824&p_id=5870&pc_id=16301&pl_id=75201" width="1" height="1" style="border:none;" loading="lazy">',
 };
 
-/** もしも ウズウズIT（転職サービス記事 category: career 用） */
-export const UZUZ_IT_AD_INSERT: BlogAdInsertContent = {
-  badge: "注目💡20代のIT就職・転職を徹底サポート",
-  bannerHtml:
-    '<a href="//af.moshimo.com/af/c/click?a_id=5873880&p_id=3833&pc_id=9465&pl_id=53448" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/2596/000000053448.png" width="300" height="250" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5873880&p_id=3833&pc_id=9465&pl_id=53448" width="1" height="1" style="border:none;" loading="lazy">',
-  bullets: (
+/** もしも ウズウズIT（転職サービス記事 category: career 用。スクール記事と同じカード型レイアウト） */
+export const UZUZ_IT_AD_INSERT: BlogAdInsertSchoolContent = {
+  eyebrow: "【ウズウズIT】",
+  catchCopy: "20代のIT就職を、学習動画と企業別の面接対策でダブルサポート！",
+  points: [
+    {
+      title: (
+        <>
+          企業ごとに<span className="w8-mark">約1時間</span>の面接対策
+        </>
+      ),
+      desc: "選考が入るたびに、IT専門アドバイザーがオーダーメイドで面接対策を実施。書類添削や推薦状の作成にも対応します",
+    },
+    {
+      title: (
+        <>
+          <span className="w8-mark">800本</span>のIT学習動画で基礎から学べる
+        </>
+      ),
+      desc: "いつでも、どこでも学べる学習コンテンツで、IT学習と就職をダブルサポート。キャリア相談は回数無制限（29歳以下限定）です",
+    },
+    {
+      title: (
+        <>
+          <span className="w8-mark">ブラック企業を排除</span>、入社後の相談も期限なし
+        </>
+      ),
+      desc: "紹介先は実際に訪問して労働環境や教育体制を確認。入社後の相談に期限はありません",
+    },
+  ],
+  note: (
     <>
-      ・IT専門アドバイザーが<span className="w8-adinsert__em">企業ごとに約1時間の面接対策</span>まで無料で伴走！
+      20代でIT職への就職・転職を目指すなら、<strong>学習動画と面接対策が揃うウズウズIT</strong>。
       <br />
-      ・いつでも学べる<span className="w8-adinsert__em">800本のIT学習動画</span>で、IT学習＆就職をダブルサポート！
-      <br />
-      ・厳しい自社基準で<span className="w8-adinsert__em">ブラック企業を徹底排除</span>。入社後の相談も期限なし！
+      まずはバナーから<strong>公式サイト</strong>で無料の就職サポートを確認しましょう。
     </>
   ),
-  // 自由テキストのみ変更。href / rel / referrerpolicy / attributionsrc / 計測 img はそのまま
-  ctaHtml:
-    '<a href="//af.moshimo.com/af/c/click?a_id=5873880&p_id=3833&pc_id=9465&pl_id=53272" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>ウズウズITに無料登録する</a><img src="//i.moshimo.com/af/i/impression?a_id=5873880&p_id=3833&pc_id=9465&pl_id=53272" width="1" height="1" style="border:none;" loading="lazy">',
+  bannerLead: "＼ウズウズITの公式サイトへ／",
+  // ASP 提供の HTML。href / rel / referrerpolicy / attributionsrc / 計測 img は改変しない
+  bannerHtml:
+    '<a href="//af.moshimo.com/af/c/click?a_id=5873880&p_id=3833&pc_id=9465&pl_id=53448" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc><img src="//image.moshimo.com/af-img/2596/000000053448.png" width="300" height="250" style="border:none;"></a><img src="//i.moshimo.com/af/i/impression?a_id=5873880&p_id=3833&pc_id=9465&pl_id=53448" width="1" height="1" style="border:none;" loading="lazy">',
 };
 
 /** もしも バイテックGEEK（スクール記事 category: school 用） */
@@ -167,7 +191,7 @@ export function BlogAdInsertSchoolTemplate({ content }: { content: BlogAdInsertS
 /** ```ad-insert``` 用。career=ウズウズIT、school=バイテックGEEK、それ以外=Remoful */
 export function BlogAdInsert({ categoryId }: { categoryId?: string }) {
   if (categoryId === "career") {
-    return <BlogAdInsertTemplate content={UZUZ_IT_AD_INSERT} />;
+    return <BlogAdInsertSchoolTemplate content={UZUZ_IT_AD_INSERT} />;
   }
   if (categoryId === "school") {
     return <BlogAdInsertSchoolTemplate content={BYTECH_GEEK_AD_INSERT} />;

@@ -91,7 +91,6 @@ DX推進やAI活用の広がりとともに、クラウドサービスを軸に�
 ```cta
 label: 侍エンジニアの公式サイトを見る
 url: https://lp.sejuku.net/benefits_career_ss/
-note: 転職保証には年齢・離職期間などの規約条件があります
 sponsored: false
 ```
 
@@ -113,7 +112,6 @@ RareTECHは、短期学習では現場で通用する実力が身につきにく
 ```cta
 label: RareTECHの公式サイトを見る
 url: https://raretech.site/
-note: 入会試験の合格が必要です
 sponsored: false
 ```
 
@@ -135,7 +133,6 @@ CloudTech Academyは、AWSに特化して設計・構築・運用を独力で遂
 ```cta
 label: CloudTech Academyの公式サイトを見る
 url: https://kws-cloud-tech.com/cloudtech-academy-2/
-note: 支払いは一括のみ。AWS利用料は別途必要です
 sponsored: false
 ```
 
