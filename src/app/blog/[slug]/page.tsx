@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { AuthorProfile } from "@/components/author-box";
 import { BlogAdInsert } from "@/components/blog-ad-insert";
 import { BlogCta } from "@/components/blog-cta";
-import { BlogCtaButton } from "@/components/blog-cta-button";
+import { BlogCtaButton, BlogCtaHtml } from "@/components/blog-cta-button";
 import { BlogRelatedCard } from "@/components/blog-related-card";
 import { BlogSidebar } from "@/components/blog-sidebar";
 import { BlogToc } from "@/components/blog-toc";
@@ -73,7 +73,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
     block.kind === "rich_text" ? { ...block, ...buildToc(block.html, `toc-${i + 1}`) } : block,
   );
   const tocItems = blocks.flatMap((block) => (block.kind === "rich_text" ? block.items : []));
-  const ctaIndexes = blocks.map((_, i) => blocks.slice(0, i).filter((b) => b.kind === "cta_button").length);
+  const ctaIndexes = blocks.map((_, i) => blocks.slice(0, i).filter((b) => b.kind === "cta_button" || b.kind === "cta_html").length);
   // 本文に ```goal-fit が無い記事は、従来どおり記事の最後に出す
   const hasInlineGoalFit = blocks.some((b) => b.kind === "goal_fit");
 
@@ -176,6 +176,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                 if (block.kind === "related_post") {
                   const relatedPost = allPosts.find((p) => p.id === block.slug);
                   return relatedPost ? <BlogRelatedCard key={i} post={relatedPost} /> : null;
+                }
+                if (block.kind === "cta_html") {
+                  return <BlogCtaHtml key={i} block={block} articleId={post.id} positionIndex={ctaIndexes[i]} />;
                 }
                 return <BlogCtaButton key={i} block={block} articleId={post.id} positionIndex={ctaIndexes[i]} />;
               })}

@@ -51,7 +51,50 @@ export const REMOFUL_AD_INSERT: BlogAdInsertContent = {
     '<a href="//af.moshimo.com/af/c/click?a_id=5873824&p_id=5870&pc_id=16301&pl_id=75201" rel="nofollow" referrerpolicy="no-referrer-when-downgrade" attributionsrc>Remofulで無料相談する</a><img src="//i.moshimo.com/af/i/impression?a_id=5873824&p_id=5870&pc_id=16301&pl_id=75201" width="1" height="1" style="border:none;" loading="lazy">',
 };
 
-/** もしも ウズウズIT（転職サービス記事 category: career 用。スクール記事と同じカード型レイアウト） */
+/** アフィB ユニゾンキャリア（転職サービス記事 category: career 用。スクール記事と同じカード型レイアウト） */
+export const UNISON_CAREER_AD_INSERT: BlogAdInsertSchoolContent = {
+  eyebrow: "【ユニゾンキャリア】",
+  catchCopy: "IT・Web専門の転職エージェントが、内部情報から年収交渉まで伴走！",
+  points: [
+    {
+      title: (
+        <>
+          求人票にない<span className="w8-mark">内部情報</span>まで共有
+        </>
+      ),
+      desc: "企業の人事や現場のエンジニアに直接ヒアリング。賞与額や案件比率など、求人票に載らない情報まで伝えます",
+    },
+    {
+      title: (
+        <>
+          過去の支援実績に基づく<span className="w8-mark">年収交渉</span>
+        </>
+      ),
+      desc: "企業ごとの選考データを基にした面接対策から、内定後の年収交渉まで対応します",
+    },
+    {
+      title: (
+        <>
+          <span className="w8-mark">大量応募はしない</span>、完全無料で相談できる
+        </>
+      ),
+      desc: "本人の同意がない応募はしません。登録から入社まで費用はかからず、始業前・終業後の面談にも対応します",
+    },
+  ],
+  note: (
+    <>
+      IT転職を考えるなら、<strong>内部情報と年収交渉まで頼れるユニゾンキャリア</strong>。
+      <br />
+      まずはバナーから<strong>公式サイト</strong>で無料の転職相談を確認しましょう。
+    </>
+  ),
+  bannerLead: "＼ユニゾンキャリアの公式サイトへ／",
+  // ASP（アフィB）提供の HTML。href / rel / 計測 img は改変しない
+  bannerHtml:
+    '<a href="https://t.afi-b.com/visit.php?a=i16264U-d523569I&p=b999227R" rel="nofollow"><img src="https://www.afi-b.com/upload_image/16264-1758058553-3.png" width="300" height="250" style="border:none;" alt="IT・WEBエンジニア専門の転職サービス" /></a><img src="https://t.afi-b.com/lead/i16264U/b999227R/d523569I" width="1" height="1" style="border:none;" />',
+};
+
+/** もしも ウズウズIT（現在は未使用。必要なら career の挿入広告に切り替えられる） */
 export const UZUZ_IT_AD_INSERT: BlogAdInsertSchoolContent = {
   eyebrow: "【ウズウズIT】",
   catchCopy: "20代のIT就職を、学習動画と企業別の面接対策でダブルサポート！",
@@ -188,10 +231,10 @@ export function BlogAdInsertSchoolTemplate({ content }: { content: BlogAdInsertS
   );
 }
 
-/** ```ad-insert``` 用。career=ウズウズIT、school=バイテックGEEK、それ以外=Remoful */
+/** ```ad-insert``` 用。career=ユニゾンキャリア、school=バイテックGEEK、それ以外=Remoful */
 export function BlogAdInsert({ categoryId }: { categoryId?: string }) {
   if (categoryId === "career") {
-    return <BlogAdInsertSchoolTemplate content={UZUZ_IT_AD_INSERT} />;
+    return <BlogAdInsertSchoolTemplate content={UNISON_CAREER_AD_INSERT} />;
   }
   if (categoryId === "school") {
     return <BlogAdInsertSchoolTemplate content={BYTECH_GEEK_AD_INSERT} />;

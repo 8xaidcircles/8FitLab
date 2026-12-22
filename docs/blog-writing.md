@@ -150,14 +150,21 @@ tracking_pixel_url: https://www10.a8.net/0.gif?a8mat=XXXX
 
 - 箇条書きや引用の中には置けない（本文の直下に書く）。ボタンは1記事に数個まで
 - ASP（A8.net など）の広告コードは `<a href="…">` の URL を `url` に、`<img src="…">` の URL を `tracking_pixel_url` に入れる。テキストはそのまま使わず `label` に自分で書く
+- ASP の HTML（`href`・`rel`・計測用 `img`）を変えずにボタンにするときは、` ```cta ` ではなく次の形を使う。サイトは属性を足さず、見た目だけ既存の CTA ボタンにそろえる
 
-サイト側で自動で付けるもの：
+````markdown
+```cta-html
+<a href="https://t.afi-b.com/visit.php?a=XXXX&p=YYYY" rel="nofollow">ユニゾンキャリアに相談する</a><img src="https://t.afi-b.com/lead/XXXX/YYYY/ZZZZ" width="1" height="1" style="border:none;" />
+```
+````
+
+` ```cta ` のとき、サイト側で自動で付けるもの（` ```cta-html ` には付けない）：
 
 - `sponsored: true`：リンクに `rel="sponsored nofollow noopener"`、`referrerPolicy="no-referrer-when-downgrade"`、`attributionsrc`（もしも ASP コード相当）。`false`：`rel="noopener"`（ボタン上の PR 表記は出さない）
 - 新しいタブで開く
 - クリックを Event `blog_cta_clicked`（article_id・position_index・link_host・sponsored）として記録し、GA4 にも送る
 
-**注意（計測用画像）**：`tracking_pixel_url` を入れると、記事を**開いた時点で** ASP に情報（IP アドレス・ブラウザの情報など）が送られる。プライバシーポリシー 7-4 と Cookie・外部送信ページの「アフィリエイトサービス」は「リンクをクリックして外部サイトへ移動した場合」と書いているため、計測用画像を使う前に「記事内の広告が表示されたとき、またはリンクをクリックしたとき」のように文言を直す。
+**注意（計測用画像）**：`tracking_pixel_url` や ` ```cta-html ` の計測用 `img` を入れると、記事を**開いた時点で** ASP に情報（IP アドレス・ブラウザの情報など）が送られる。プライバシーポリシー 7-4 と Cookie・外部送信ページの「アフィリエイトサービス」は「リンクをクリックして外部サイトへ移動した場合」と書いているため、計測用画像を使う前に「記事内の広告が表示されたとき、またはリンクをクリックしたとき」のように文言を直す。
 
 ### Goal Fit 診断への誘導（```goal-fit）
 
@@ -192,7 +199,7 @@ Goal Fit 診断への案内は、本文の好きな位置に中身が空の `goa
 
 文言・バナー・CTA HTML は `src/components/blog-ad-insert.tsx`、見た目は `src/app/blog/blog-decor.css` の `.w8-adinsert*`。記事ごとに HTML は書かない。
 
-- `career`（転職サービス記事）: `UZUZ_IT_AD_INSERT`（ウズウズIT）。スクール記事と同じカード型（見出し・チェックポイント・バナー）。
+- `career`（転職サービス記事）: `UNISON_CAREER_AD_INSERT`（ユニゾンキャリア。アフィBのバナー）。スクール記事と同じカード型（見出し・チェックポイント・バナー）。
 - `school`（スクール記事）: `BYTECH_GEEK_AD_INSERT`（バイテックGEEK）。見出し・チェックポイント・バナーのカード型。
 - それ以外: `REMOFUL_AD_INSERT`（Remoful）。
 

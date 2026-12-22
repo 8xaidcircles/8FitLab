@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { parseCtaBlock, parseHttpsUrl, parseRelatedBlock } from "../body-blocks";
+import { parseCtaBlock, parseCtaHtmlBlock, parseHttpsUrl, parseRelatedBlock } from "../body-blocks";
 
 const cta = {
   label: "公式サイトで詳細を見る",
@@ -44,6 +44,24 @@ describe("parseCtaBlock", () => {
     ["空", null, "label: ..."],
   ])("%s は例外", (_, raw, message) => {
     expect(() => parseCtaBlock(raw)).toThrow(message);
+  });
+});
+
+describe("parseCtaHtmlBlock", () => {
+  const html =
+    '<a href="https://t.afi-b.com/visit.php?a=i16264U-J523013P&p=b999227R" rel="nofollow">ユニゾンキャリアに相談する</a><img src="https://t.afi-b.com/lead/i16264U/b999227R/J523013P" width="1" height="1" style="border:none;" />';
+
+  it("ASP の HTML を変えずに返す", () => {
+    expect(parseCtaHtmlBlock(`\n${html}\n`)).toEqual({ kind: "cta_html", html, linkHost: "t.afi-b.com" });
+  });
+
+  it.each([
+    ["target を足した", html.replace('rel="nofollow"', 'rel="nofollow" target="_blank"'), "cta-html"],
+    ["rel が違う", html.replace('rel="nofollow"', 'rel="sponsored nofollow"'), "cta-html"],
+    ["http のリンク", html.replace("https://t.afi-b.com/visit.php", "http://t.afi-b.com/visit.php"), "cta-html"],
+    ["計測画像がない", html.replace(/<img[\s\S]*$/, ""), "cta-html"],
+  ])("%s は例外", (_, raw, message) => {
+    expect(() => parseCtaHtmlBlock(raw)).toThrow(message);
   });
 });
 

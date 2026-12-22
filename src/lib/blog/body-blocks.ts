@@ -1,5 +1,6 @@
 /**
  * 記事本文のブロック。Markdown の本文（rich_text）と、```cta で書いた外部サービスへのボタン（cta_button）、
+ * ```cta-html で書いた ASP のテキスト広告（cta_html）、
  * ```goal-fit で書いた Goal Fit 診断への誘導（goal_fit）、
  * ```ad-insert で書いた挿入広告（ad_insert）を出現順に並べる。
  * CTA の書き間違いは記事を出さずにビルドとテストで止める（広告リンクが壊れたまま公開しない）
@@ -27,7 +28,37 @@ export type AdInsertBlock = { kind: "ad_insert" };
 /** ```related を書いた位置に出す「あわせて読みたい記事」カード（slug で他記事を参照） */
 export type RelatedPostBlock = { kind: "related_post"; slug: string };
 
-export type BodyBlock = RichTextBlock | CtaButtonBlock | GoalFitBlock | AdInsertBlock | RelatedPostBlock;
+/**
+ * ```cta-html に書いた ASP のテキスト広告。
+ * href / rel / 文言 / 計測 img は記事に書いた HTML のまま出す（装飾は CSS だけ）
+ */
+export type CtaHtmlBlock = {
+  kind: "cta_html";
+  html: string;
+  linkHost: string;
+};
+
+export type BodyBlock = RichTextBlock | CtaButtonBlock | CtaHtmlBlock | GoalFitBlock | AdInsertBlock | RelatedPostBlock;
+
+/** ASP が渡す形だけ受け付ける。属性の追加・並べ替え・自己終了の有無を変えない */
+const CTA_HTML =
+  /^<a href="(https:\/\/[^"]+)" rel="nofollow">([^<]+)<\/a><img src="(https:\/\/[^"]+)" width="1" height="1" style="border:none;" \/>$/;
+
+/** ```cta-html の中身を、構造を変えずに出すボタンにする。形が違うときは例外 */
+export function parseCtaHtmlBlock(value: string): CtaHtmlBlock {
+  const html = value.trim();
+  const matched = CTA_HTML.exec(html);
+  if (!matched) {
+    throw new Error(
+      'cta-html は <a href="https://..." rel="nofollow">文言</a><img src="https://..." width="1" height="1" style="border:none;" /> の形で書いてください',
+    );
+  }
+  const href = parseHttpsUrl(matched[1]);
+  const pixel = parseHttpsUrl(matched[3]);
+  if (!href || !pixel) throw new Error("cta-html の href と img の src は https:// で始まる URL にしてください");
+  if (!matched[2].trim()) throw new Error("cta-html のリンク文言がありません");
+  return { kind: "cta_html", html, linkHost: href.host };
+}
 
 const MAX_LABEL_LENGTH = 60;
 const MAX_NOTE_LENGTH = 200;

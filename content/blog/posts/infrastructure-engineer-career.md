@@ -93,10 +93,8 @@ draft: false
 
 > 賞与額や案件比率まで確かめながら、運用から設計・構築へ進むための書類添削と面接対策を受けたい人に向いています。希望勤務地が一都三県の方が対象です。まずは無料相談で、自分の経歴に合う求人を確認してみましょう。
 
-```cta
-label: ユニゾンキャリアの公式サイトを見る
-url: https://unison-career.jp/it-tensyoku-ty/
-sponsored: false
+```cta-html
+<a href="https://t.afi-b.com/visit.php?a=i16264U-J523013P&p=b999227R" rel="nofollow">ユニゾンキャリアに相談する</a><img src="https://t.afi-b.com/lead/i16264U/b999227R/J523013P" width="1" height="1" style="border:none;" />
 ```
 
 ### IT求人ナビ｜キャリア相談を受けながら、入社後の研修付き求人も探せるIT特化の転職支援

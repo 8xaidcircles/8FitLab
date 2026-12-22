@@ -24,6 +24,17 @@ describe("renderMarkdown", () => {
     ]);
   });
 
+  it("```cta-html は ASP の HTML をそのままブロックにする", () => {
+    const html =
+      '<a href="https://t.afi-b.com/visit.php?a=i16264U-J523013P&p=b999227R" rel="nofollow">ユニゾンキャリアに相談する</a><img src="https://t.afi-b.com/lead/i16264U/b999227R/J523013P" width="1" height="1" style="border:none;" />';
+    const { blocks } = renderMarkdown(`前。\n\n\`\`\`cta-html\n${html}\n\`\`\`\n\n後。`);
+    expect(blocks).toEqual([
+      { kind: "rich_text", html: "<p>前。</p>" },
+      { kind: "cta_html", html, linkHost: "t.afi-b.com" },
+      { kind: "rich_text", html: "<p>後。</p>" },
+    ]);
+  });
+
   it("```goal-fit を書いた位置に Goal Fit 誘導のブロックを置く", () => {
     const { blocks } = renderMarkdown("前。\n\n```goal-fit\n```\n\n後。");
     expect(blocks).toEqual([
@@ -123,6 +134,7 @@ describe("renderMarkdown", () => {
     ["javascript: のリンク", "[x](javascript:alert(1))", "使えない URL"],
     ["プロトコル相対のリンク", "[x](//evil.example.com)", "使えない URL"],
     ["CTA の項目の誤り", "```cta\nlabel: 見る\n```", "url"],
+    ["属性を足した cta-html", '```cta-html\n<a href="https://example.com/" rel="nofollow" target="_blank">見る</a><img src="https://example.com/p.gif" width="1" height="1" style="border:none;" />\n```', "cta-html"],
     ["CTA の YAML の誤り", "```cta\nlabel: [\n```", "YAML"],
     ["箇条書きの中の CTA", "- 項目\n\n  ```cta\n  label: 見る\n  url: https://example.com\n  ```", "本文の直下"],
     ["中身のある goal-fit", "```goal-fit\nlabel: 試す\n```", "何も書かない"],

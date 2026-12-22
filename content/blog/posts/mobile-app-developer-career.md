@@ -93,10 +93,8 @@ draft: false
 
 > IT・Web業界が未経験でも、企業の内部情報を確認しながら書類添削や面接対策を受けたい人に向いています。希望勤務地が一都三県の方が対象です。経験者はリモート可の求人も紹介できる一方、未経験者は研修やOJTのため出社が基本の求人が多い、と公式FAQで案内されています。まずは無料相談で、自分の経歴に合う求人を確認してみましょう。
 
-```cta
-label: ユニゾンキャリアの公式サイトを見る
-url: https://unison-career.jp/it-tensyoku-ty/
-sponsored: false
+```cta-html
+<a href="https://t.afi-b.com/visit.php?a=i16264U-J523013P&p=b999227R" rel="nofollow">ユニゾンキャリアに相談する</a><img src="https://t.afi-b.com/lead/i16264U/b999227R/J523013P" width="1" height="1" style="border:none;" />
 ```
 
 ### Midworks｜iOS・Androidの案件とフルリモートを探せるフリーランス向けエージェント

@@ -1,5 +1,5 @@
 import { TrackClick } from "@/components/track-click";
-import type { CtaButtonBlock } from "@/lib/blog/body-blocks";
+import type { CtaButtonBlock, CtaHtmlBlock } from "@/lib/blog/body-blocks";
 
 // 記事本文中の外部サービスへのボタン（Markdown の ```cta）。
 // 広告リンクは ASP コード相当の rel / referrerPolicy / attributionsrc と計測ピクセルを付ける
@@ -40,6 +40,25 @@ export function BlogCtaButton({ block, articleId, positionIndex }: { block: CtaB
           className="absolute h-px w-px opacity-0"
         />
       )}
+    </div>
+  );
+}
+
+// ASP のテキスト広告 HTML をそのまま出し、見た目だけ既存の CTA ボタンにそろえる
+export function BlogCtaHtml({ block, articleId, positionIndex }: { block: CtaHtmlBlock; articleId: string; positionIndex: number }) {
+  return (
+    <div className="relative py-4 text-center">
+      <TrackClick
+        event="blog_cta_clicked"
+        data={{
+          article_id: articleId,
+          position_index: positionIndex,
+          link_host: block.linkHost,
+          sponsored: true,
+        }}
+      >
+        <div className="w8-cta-html" dangerouslySetInnerHTML={{ __html: block.html }} />
+      </TrackClick>
     </div>
   );
 }
